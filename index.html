@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Hi project</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <canvas id="can" height="710px" width="1510px" style="border: 1px solid black; background-image: url('https://static1.cbrimages.com/wordpress/wp-content/uploads/2021/03/Bikini-Bottom-SpongeBob.jpg'); background-repeat: no-repeat; background-size: cover;"></canvas>
+        <!-- <script>
+            var canva = document.getElementById("can");
+            var c = canva.getContext("2d");
+
+            var squidward = new Image();
+            squidward.src = 'https://static.wikia.nocookie.net/spongebob/images/0/0e/Squidward_Tentacles_stock_art.png/revision/latest/thumbnail/width/360/height/360?cb=20181202213154&path-prefix=id';
+            // squidward.src = 'download.jfif';
+            
+            var jellyfish = new Image();
+            // jellyfish.src = 'https://static.wikia.nocookie.net/spongebob/images/6/68/Jellyfish_stock_art_1.png/revision/latest/thumbnail/width/360/height/450?cb=20190216195152';
+            jellyfish.src = "https://cdn.pixabay.com/animation/2022/07/31/06/27/06-27-17-124_512.gif";
+            var steps = 1510;
+            var speed = 2;
+            var counter = 0;
+            // jellyfish.onload = function(){
+            //     c.drawImage(jellyfish,600,400,150,150);
+
+            // }
+            function drawstatic(){
+                c.drawImage(squidward, 600, 500, 150, 150);
+                // c.fillStyle="red";
+
+                // var x = 0;
+                // while(x<=200){
+                //     c.beginPath();
+                //     c.ellipse(600+x, 100, 20, 30, 0, 0, 2*Math.PI);
+                //     c.fill();
+                //     c.beginPath();
+                //     c.moveTo(600+x,130);
+                //     c.lineTo(700,590);
+                //     c.stroke();
+                //     x+=50;
+                // }
+            }
+
+            function drawjellyfish(){
+                if(steps <= -100){
+                    steps = 1510;
+                }
+                counter +=1;
+                if(counter>=20){
+                    speed = 0.2;
+                }
+                if(counter>=40){
+                    speed = 2;
+                    counter = 0;
+                }
+                steps -= speed;
+
+                c.clearRect(0, 0, 1510, 710);
+                drawstatic();
+                c.drawImage(jellyfish, steps, 300, 100, 100);
+            }
+
+            jellyfish.onload = function(){
+                drawstatic();
+                setInterval(drawjellyfish, 10);
+            }
+        </script> -->
+
+        <img id="rocket" src="https://cdn.pixabay.com/animation/2022/07/31/06/27/06-27-17-124_512.gif" style="position:absolute; top:300px; left:1510px; width:100px; height:100px; transform:rotate(-90deg);">
+        
+        <script>
+            var canva = document.getElementById("can");
+            var c = canva.getContext("2d");
+
+            var squidward = new Image();
+            squidward.src = 'https://static.wikia.nocookie.net/spongebob/images/0/0e/Squidward_Tentacles_stock_art.png/revision/latest/thumbnail/width/360/height/360?cb=20181202213154&path-prefix=id';
+
+            var rocket = document.getElementById("rocket");
+            var steps = 1510;
+            var speed = 2;
+            var counter = 0;
+
+            function drawstatic(){
+                c.drawImage(squidward, 600, 500, 150, 150);
+            }
+
+            function moveRocket(){
+                if(steps <= -100){
+                    steps = 1510;
+                }
+                counter += 1;
+                if(counter >= 20){
+                    speed = 0.2;
+                }
+                if(counter >= 40){
+                    speed = 2;
+                    counter = 0;
+                }
+                steps -= speed;
+
+                // update rocket position
+                rocket.style.left = steps + "px";
+
+                // redraw Squidward
+                c.clearRect(0, 0, 1510, 710);
+                drawstatic();
+            }
+
+            squidward.onload = function(){
+                drawstatic();
+                setInterval(moveRocket, 10);
+            }
+        </script>
+
+
+    </body>
+</html>
